@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="am" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የሂሳብ ጂኦሜትሪ በይነተገናኝ ፈተና - 30 ጥያቄዎች</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Amharic & English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-4 px-6 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold tracking-wide">የ6ኛ ክፍል ሂሳብ ምዘና (30 ጥያቄዎች)</h1>
+                <p class="text-xs md:text-sm text-blue-100 font-light">የአንግሎች እና የመስመሮች ግንኙነት (አዲስ አበባ ትምህርት ቢሮ መመዘኛ)</p>
+            </div>
+            <span class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-semibold border border-blue-400">ፈተና 1</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-3xl">
+        
+        <!-- Welcome Screen & Registration Form -->
+        <section id="registration-section" class="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100 transition-all duration-300">
+            <div class="text-center mb-6">
+                <div class="inline-flex p-3 bg-blue-100 text-blue-700 rounded-full mb-3">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">እንኳን ደህና መጣህ/ሽ!</h2>
+                <p class="text-slate-500 mt-2">እባክህ/ሽ ፈተናውን ከመጀመርህ በፊት ሙሉ ስምህን እና መለያ ቁጥርህን አስገባ።</p>
+            </div>
+
+            <form id="student-form" class="space-y-5" onsubmit="startQuiz(event)">
+                <div>
+                    <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">ሙሉ ስም (Full Name) <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-150" placeholder="ለምሳሌ፡ አሰፋ ከበደ">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-sm font-semibold text-slate-700 mb-1.5">የተማሪ መለያ ቁጥር (ID Number) <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-id" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-150" placeholder="ለምሳሌ፡ AAC/12345/18">
+                </div>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl my-4 text-xs md:text-sm text-amber-800">
+                    <p class="font-bold mb-1">መመሪያዎች (Instructions):</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>ይህ ፈተና በአጠቃላይ 30 የጂኦሜትሪ ጥያቄዎችን ይዟል።</li>
+                        <li>መልስ ሲመርጡ ወዲያውኑ ትክክለኝነቱ ይገለጻል፤ ዝርዝር ማብራሪያም ይሰጣል።</li>
+                        <li>ሲጨርሱ ውጤትዎን ለምዘና መምህር መላክ ይችላሉ።</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-200 hover:shadow-none transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0">
+                    ፈተናውን ጀምር (Start Quiz) →
+                </button>
+            </form>
+        </section>
+
+        <!-- Quiz Container -->
+        <section id="quiz-section" class="hidden bg-white rounded-2xl shadow-xl p-5 md:p-8 border border-slate-100 transition-all duration-300">
+            <!-- Progress & Stats Header -->
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">የተማሪ መረጃ</span>
+                    <h3 id="display-student-info" class="text-sm font-bold text-slate-700 mt-0.5">---</h3>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs font-semibold text-slate-400">ጥያቄ (Question)</span>
+                    <p class="text-sm font-bold text-slate-800 mt-0.5"><span id="current-question-num" class="text-blue-600">1</span>/<span id="total-questions-num">30</span></p>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 rounded-full h-2 mb-6">
+                <div id="quiz-progress" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+            </div>
+
+            <!-- Question Area -->
+            <div id="question-card" class="space-y-6">
+                <!-- Question Title -->
+                <div class="space-y-2">
+                    <span id="question-topic" class="inline-block bg-blue-50 text-blue-700 text-xs px-2.5 py-1 rounded-md font-medium">አንግሎች</span>
+                    <h4 id="question-text" class="text-lg md:text-xl font-bold text-slate-800 leading-snug">ጥያቄ እዚህ ይጫናል...</h4>
+                </div>
+
+                <!-- Custom SVG Visual/Image representation -->
+                <div id="question-visual-container" class="bg-slate-50 border border-slate-100 rounded-xl p-3 md:p-4 flex justify-center items-center shadow-inner min-h-[220px]">
+                    <!-- SVGs will be dynamically loaded here based on question -->
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Options will be generated dynamically -->
+                </div>
+
+                <!-- Instant Feedback & Explanation Box -->
+                <div id="explanation-box" class="hidden rounded-xl border p-4 md:p-5 transition-all duration-300 animate-fadeIn">
+                    <div class="flex items-start gap-3">
+                        <span id="feedback-icon" class="text-2xl mt-0.5"></span>
+                        <div class="flex-1 space-y-3">
+                            <h5 id="feedback-title" class="font-bold text-base">ትክክል ወይም ስህተት!</h5>
+                            <div class="text-sm space-y-2 text-slate-700">
+                                <div>
+                                    <span class="font-semibold block text-slate-900 border-b border-dashed border-slate-200 pb-1 mb-1">አማርኛ ማብራሪያ፡</span>
+                                    <p id="explanation-am"></p>
+                                </div>
+                                <div class="mt-3">
+                                    <span class="font-semibold block text-slate-900 border-b border-dashed border-slate-200 pb-1 mb-1">English Explanation:</span>
+                                    <p id="explanation-en" class="italic"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Navigation Buttons -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button id="btn-back" onclick="navigatePrevious()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-lg text-sm transition-all duration-150 flex items-center gap-1.5">
+                        ← ወደኋላ (Back)
+                    </button>
+                    <div class="flex gap-2">
+                        <button id="btn-skip" onclick="navigateNext()" class="px-4 py-2.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 font-semibold rounded-lg text-sm border border-yellow-200 transition-all duration-150">
+                            ለጊዜው እለፍ (Skip)
+                        </button>
+                        <button id="btn-next" onclick="navigateNext()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-sm shadow-md shadow-blue-100 transition-all duration-150 flex items-center gap-1.5">
+                            ቀጣይ (Next) →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scoreboard & Submission Dashboard -->
+        <section id="scoreboard-section" class="hidden bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100 text-center space-y-6">
+            <div class="inline-flex p-4 bg-green-50 text-green-600 rounded-full animate-bounce">
+                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            
+            <div class="space-y-1">
+                <h2 class="text-3xl font-extrabold text-slate-800">ምዘናውን አጠናቀሃል/ሻል!</h2>
+                <p class="text-slate-500">በፈተናው ላይ ያገኙት ውጤት ዝርዝር ከዚህ በታች ቀርቧል።</p>
+            </div>
+
+            <!-- Score Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto py-3">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                    <span class="text-xs text-slate-400 font-bold uppercase block">የተማሪ መለያ</span>
+                    <span id="final-student-name" class="font-bold text-slate-700 block text-lg mt-1">---</span>
+                    <span id="final-student-id" class="text-xs text-slate-500 block">ID: ---</span>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 text-center flex flex-col justify-center items-center">
+                    <span class="text-xs text-blue-500 font-bold uppercase block">ያገኙት ነጥብ (Score)</span>
+                    <span id="final-score" class="font-extrabold text-blue-700 text-2xl mt-1">0 / 30</span>
+                    <span id="final-percentage" class="text-xs font-bold text-indigo-600 block mt-0.5">(0%)</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 text-left max-w-md mx-auto space-y-2 border border-slate-100 text-sm">
+                <h4 class="font-bold text-slate-700">አጠቃላይ ማጠቃለያ (Summary):</h4>
+                <div class="flex justify-between">
+                    <span>ትክክለኛ መልሶች (Correct):</span>
+                    <span class="font-bold text-green-600" id="summary-correct">0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>የተሳሳቱ መልሶች (Incorrect):</span>
+                    <span class="font-bold text-red-500" id="summary-incorrect">0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>ያላለፏቸው ጥያቄዎች (Skipped):</span>
+                    <span class="font-bold text-amber-500" id="summary-skipped">0</span>
+                </div>
+            </div>
+
+            <div class="pt-4 space-y-3 max-w-md mx-auto">
+                <p class="text-xs text-slate-400">ውጤትዎን ለክፍል መምህርዎ ለመላክ ከታች ያለውን ሰማያዊ ቁልፍ ይጫኑ።</p>
+                <button onclick="sendEmailResults()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-200 hover:shadow-none transition-all duration-150 flex justify-center items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    ውጤቱን በኢሜይል ላክ (Send Score via Email)
+                </button>
+                <button onclick="restartQuiz()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-sm transition-all duration-150">
+                    ፈተናውን እንደገና ለመውሰድ (Retake Quiz)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 border-t border-slate-800 text-xs mt-12">
+        <div class="max-w-4xl mx-auto px-4 space-y-1">
+            <p>© 2026 የ6ኛ ክፍል ሂሳብ በይነተገናኝ ምዘና። መብቱ በህግ የተጠበቀ ነው።</p>
+            <p>ለአዲስ አበባ ትምህርት ቢሮ ተማሪዎች ማጎልበቻ የተዘጋጀ።</p>
+        </div>
+    </footer>
+
+    <!-- Scripting Area containing quiz logic and data -->
+    <script>
+        // 30 Questions detailing all geometry angle interactions
+        const quizQuestions = [
+            {
+                id: 1,
+                topic: "ተጓዳኝ አንግሎች (Corresponding Angles)",
+                question: "በምስሉ ላይ እንደሚታየው ሁለት ትይዩ መስመሮች L₁ እና L₂ በቆራጭ መስመር T ተቆርጠዋል። በተሰጠው ምስል መረጃ መሰረት ተጓዳኝ አንግሎች ∠A (140°) እና ∠E (2x - 40°) ከሆኑ የ x ዋጋ ስንት ይሆናል?",
+                visualType: "parallelLines",
+                options: [
+                    { key: "A", text: "x = 40" },
+                    { key: "B", text: "x = 90" },
+                    { key: "C", text: "x = 140" },
+                    { key: "D", text: "x = 180" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ምክንያቱም ሁለቱ መስመሮች ትይዩ ከሆኑ ተጓዳኝ አንግሎች እኩል ናቸው። ስለዚህ $2x - 40^{\\circ} = 140^{\\circ}$ ይሆናል። ይህንን ስናሰላው፡\n$2x = 140 + 40 \\Rightarrow 2x = 180 \\Rightarrow x = 90$ ይሆናል።",
+                    en: "Since the lines $L_1$ and $L_2$ are parallel, their corresponding angles are equal. Therefore, $2x - 40^{\\circ} = 140^{\\circ}$. Solving for $x$: $2x = 140 + 40 \\Rightarrow 2x = 180 \\Rightarrow x = 90$."
+                }
+            },
+            {
+                id: 2,
+                topic: "የጀርባ ጀርባ አንግሎች (Vertically Opposite Angles)",
+                question: "በምስል 'ለ' በተሰጠው ሁለት ተሻጋሪ መስመሮች ምስል መሰረት፣ የጀርባ ጀርባ አንግሎች ልኬት (3Φ - 30)° እና 60° ናቸው። በዚህ መረጃ መሰረት የቀ (Φ) ዋጋን የሚወክለው የትኛው ነው?",
+                visualType: "oppositeLines",
+                options: [
+                    { key: "A", text: "Φ = 10" },
+                    { key: "B", text: "Φ = 20" },
+                    { key: "C", text: "Φ = 30" },
+                    { key: "D", text: "Φ = 60" }
+                ],
+                correctAnswer: "C",
+                explanation: {
+                    am: "በሁለት መስመሮች መቋረጥ የሚፈጠሩ የጀርባ ጀርባ አንግሎች ሁልጊዜ ልኬታቸው እኩል ነው። ስለዚህ፡\n$3\\Phi - 30^{\\circ} = 60^{\\circ}$ ይሆናል።\n$3\\Phi = 60 + 30 \\Rightarrow 3\\Phi = 90 \\Rightarrow \\Phi = 30$ ይሆናል።",
+                    en: "Vertically opposite angles are equal in measure. Therefore: $3\\Phi - 30^{\\circ} = 60^{\\circ}$. Solving for $\\Phi$: $3\\Phi = 60 + 30 \\Rightarrow 3\\Phi = 90 \\Rightarrow \\Phi = 30$."
+                }
+            },
+            {
+                id: 3,
+                topic: "ቀጤ አሟይ አንግሎች (Complementary Angles)",
+                question: "በምስሉ ላይ ባለው ቀኝ ማዕዘን ትሪያንግል PCA መሰረት ∠P = 90° ነው። ሁለቱ ሹል አንግሎች ደግሞ 4σ° እና 5σ° ናቸው። የ σ ዋጋ ስንት ይሆናል?",
+                visualType: "rightTriangle",
+                options: [
+                    { key: "A", text: "σ = 10" },
+                    { key: "B", text: "σ = 18" },
+                    { key: "C", text: "σ = 9" },
+                    { key: "D", text: "σ = 20" }
+                ],
+                correctAnswer: "A",
+                explanation: {
+                    am: "በትሪያንግል ውስጥ ያሉት የውስጥ አንግሎች ድምር 180° ነው። አንደኛው አንግል 90° (ቀኝ ማዕዘን) ስለሆነ፣ ሁለቱ ሹል አንግሎች ቀጤ አሟይ (ድምራቸው 90°) ናቸው።\nስለዚህ $4\\sigma + 5\\sigma = 90^{\\circ} \\Rightarrow 9\\sigma = 90^{\\circ} \\Rightarrow \\sigma = 10$ ይሆናል።",
+                    en: "The sum of angles in a triangle is $180^{\\circ}$. Since $\\angle P = 90^{\\circ}$, the other two acute angles are complementary (sum to $90^{\\circ}$). Thus, $4\\sigma + 5\\sigma = 90^{\\circ} \\Rightarrow 9\\sigma = 90^{\\circ} \\Rightarrow \\sigma = 10$."
+                }
+            },
+            {
+                id: 4,
+                topic: "የውስጥ አንግሎች (Interior Angles)",
+                question: "በመጨረሻው ምስል ላይ በትይዩ መስመሮቹ ውስጠኛ (መካከለኛ) በኩል የሚገኙት አራቱ የውስጥ አንግሎች (Interior Angles) የትኞቹ ናቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሀ (U)၊ ለ (L)፣ ሰ (SE)፣ ሸ (SH)" },
+                    { key: "B", text: "ሐ (H)၊ መ (M)፣ ሠ (S)፣ ረ (R)" },
+                    { key: "C", text: "ሀ (U)፣ ሐ (H)፣ ሠ (S)፣ ሰ (SE)" },
+                    { key: "D", text: "ለ (L)፣ መ (M)፣ ረ (R)፣ ሸ (SH)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "የውስጥ አንግሎች ማለት በትይዩ መስመሮች መካከል (ውስጠኛ ክፍል) የሚገኙት አንግሎች ናቸው። በምስሉ መሰረት ሐ (H)၊ መ (M)፣ ሠ (S) እና ረ (R) የውስጥ አንግሎች ናቸው።",
+                    en: "Interior angles are the angles that lie in the region between the two parallel lines. Looking at the figure, ሐ (H), መ (M), ሠ (S), and ረ (R) are interior angles."
+                }
+            },
+            {
+                id: 5,
+                topic: "የውጭ አንግሎች (Exterior Angles)",
+                question: "በመጨረሻው ምስል ላይ በትይዩ መስመሮቹ ውጪያዊ (በላይኛው እና በታችኛው) በኩል የሚገኙት አራቱ የውጭ አንግሎች (Exterior Angles) የትኞቹ ናቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሐ (H)፣ መ (M)፣ ሠ (S)፣ ረ (R)" },
+                    { key: "B", text: "ሀ (U)፣ ለ (L)፣ ሰ (SE)፣ ሸ (SH)" },
+                    { key: "C", text: "ሀ (U)፣ ለ (L)፣ ሐ (H)፣ መ (M)" },
+                    { key: "D", text: "ሠ (S)፣ ረ (R)፣ ሰ (SE)፣ ሸ (SH)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "የውጭ አንግሎች ማለት ከትይዩ መስመሮቹ በላይ እና በታች (ከመካከለኛው ክልል ውጭ) የሚገኙት ናቸው። እነዚህም ሀ (U)፣ ለ (L)፣ ሰ (SE) እና ሸ (SH) ናቸው።",
+                    en: "Exterior angles are the angles that lie outside the region bounded by the two parallel lines. These are ሀ (U), ለ (L), ሰ (SE), and ሸ (SH)."
+                }
+            },
+            {
+                id: 6,
+                topic: "የጀርባ ጀርባ አንግሎች (Vertically Opposite Angles)",
+                question: "በመጨረሻው ምስል ላይ ለአንግል 'ሐ (H)' የጀርባ ጀርባ (Vertically Opposite) የሆነው አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሀ (U)" },
+                    { key: "B", text: "ለ (L)" },
+                    { key: "C", text: "መ (M)" },
+                    { key: "D", text: "ረ (R)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "በሁለት መስመሮች መገናኛ ማዕዘን ላይ በተቃራኒ አቅጣጫ የሚገኙ አንግሎች የጀርባ ጀርባ አንግሎች ይባላሉ። ስለዚህ የ ሐ (H) የጀርባ ጀርባ አንግል ለ (L) ነው።",
+                    en: "Vertically opposite angles are opposite to each other when two lines intersect. Thus, the vertically opposite angle to ሐ (H) is ለ (L)."
+                }
+            },
+            {
+                id: 7,
+                topic: "የጀርባ ጀርባ አንግሎች (Vertically Opposite Angles)",
+                question: "በመጨረሻው ምስል ላይ ለአንግል 'ሸ (SH)' የጀርባ ጀርባ (Vertically Opposite) የሆነው እና በልኬት እኩል የሆነው አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሠ (S)" },
+                    { key: "B", text: "ረ (R)" },
+                    { key: "C", text: "ሰ (SE)" },
+                    { key: "D", text: "መ (M)" }
+                ],
+                correctAnswer: "A",
+                explanation: {
+                    am: "በታችኛው መገናኛ ነጥብ ላይ በተቃራኒ አቅጣጫ የሚገኙት ሠ (S) እና ሸ (SH) የጀርባ ጀርባ አንግሎች ናቸው። የጀርባ ጀርባ አንግሎች ደግሞ ሁልጊዜ እኩል ልኬት አላቸው።",
+                    en: "At the lower intersection, ሠ (S) and ሸ (SH) are opposite to each other, making them vertically opposite angles. They always have equal measures."
+                }
+            },
+            {
+                id: 8,
+                topic: "ፍርቅ ውስጣዊ አንግሎች (Alternate Interior Angles)",
+                question: "በመጨረሻው ምስል ላይ ከአንግል 'ሐ (H)' ጋር ፍርቅ ውስጣዊ (Alternate Interior) ጥንድ የሚሆነው የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሠ (S)" },
+                    { key: "B", text: "ረ (R)" },
+                    { key: "C", text: "መ (M)" },
+                    { key: "D", text: "ሰ (SE)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ፍርቅ ውስጣዊ አንግሎች በትይዩ መስመሮቹ ውስጠኛ ክፍል ሆነው በቆራጩ በተቃራኒ አቅጣጫ (ግራና ቀኝ) የሚገኙ ናቸው። የ ሐ (H) (ውስጣዊ ግራ) ፍርቅ ውስጣዊው ረ (R) (ውስጣዊ ቀኝ) ነው።",
+                    en: "Alternate interior angles are inner angles on opposite sides of the transversal. For ሐ (H) (interior left), its alternate interior is ረ (R) (interior right)."
+                }
+            },
+            {
+                id: 9,
+                topic: "ፍርቅ ውስጣዊ አንግሎች (Alternate Interior Angles)",
+                question: "በመጨረሻው ምስል ላይ 'መ (M)' እና 'ሠ (S)' ምን ዓይነት የአንግል ግንኙነት አላቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ተጓዳኝ አንግሎች (Corresponding Angles)" },
+                    { key: "B", text: "ፍርቅ ውስጣዊ አንግሎች (Alternate Interior Angles)" },
+                    { key: "C", text: "የጀርባ ጀርባ አንግሎች (Vertically Opposite Angles)" },
+                    { key: "D", text: "ፍርቅ ውጫዊ አንግሎች (Alternate Exterior Angles)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ሁለቱም አንግሎች በትይዩ መስመሮቹ ውስጠኛ ክፍል (Interior) የሚገኙ ሲሆን በቆራጩ በተቃራኒ አቅጣጫዎች ላይ ይገኛሉ። ስለዚህ ፍርቅ ውስጣዊ አንግሎች (Alternate Interior Angles) ይባላሉ።",
+                    en: "'መ' (M) and 'ሠ' (S) are alternate interior angles because they are inside the parallel lines and on opposite sides of the transversal line."
+                }
+            },
+            {
+                id: 10,
+                topic: "ፍርቅ ውጫዊ አንግሎች (Alternate Exterior Angles)",
+                question: "በመጨረሻው ምስል ላይ ከአንግል 'ሀ (U)' ጋር ፍርቅ ውጫዊ (Alternate Exterior) ጥንድ የሚሆነው የትኛው አንግል ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ለ (L)" },
+                    { key: "B", text: "ሰ (SE)" },
+                    { key: "C", text: "ሸ (SH)" },
+                    { key: "D", text: "ረ (R)" }
+                ],
+                correctAnswer: "C",
+                explanation: {
+                    am: "ፍርቅ ውጫዊ አንግሎች ከትይዩ መስመሮቹ ውጪ ሆነው በቆራጩ በተቃራኒ ጎን የሚገኙ ናቸው። የ ሀ (U) (ውጫዊ ግራ) ፍርቅ ውጫዊው ሸ (SH) (ውጫዊ ቀኝ) ነው።",
+                    en: "Alternate exterior angles are outer angles on opposite sides of the transversal. The alternate exterior angle to ሀ (U) is ሸ (SH)."
+                }
+            },
+            {
+                id: 11,
+                topic: "ፍርቅ ውጫዊ አንግሎች (Alternate Exterior Angles)",
+                question: "በመጨረሻው ምስል ላይ ከአንግል 'ለ (L)' ጋር ፍርቅ ውጫዊ (Alternate Exterior) የሆነው አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሀ (U)" },
+                    { key: "B", text: "ሰ (SE)" },
+                    { key: "C", text: "ሸ (SH)" },
+                    { key: "D", text: "ሠ (S)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "አንግል ለ (L) በላይኛው ቀኝ ውጫዊ ክፍል ላይ ይገኛል። ከእሱ ጋር ፍርቅ ውጫዊ የሚሆነው በታችኛው ግራ ውጫዊ ክፍል ላይ የሚገኘው ሰ (SE) ነው።",
+                    en: "Angle ለ (L) is on the upper-right exterior. Its alternate exterior angle is on the lower-left exterior, which is ሰ (SE)."
+                }
+            },
+            {
+                id: 12,
+                topic: "ተጓዳኝ አንግሎች (Corresponding Angles)",
+                question: "በመጨረሻው ምስል ላይ ከአንግል 'ሀ (U)' ጋር ተጓዳኝ (Corresponding) የሆነው አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሠ (S)" },
+                    { key: "B", text: "ረ (R)" },
+                    { key: "C", text: "ሰ (SE)" },
+                    { key: "D", text: "ሸ (SH)" }
+                ],
+                correctAnswer: "A",
+                explanation: {
+                    am: "ተጓዳኝ አንግሎች ማለት በቆራጩ በአንድ በኩል (በተመሳሳይ አቅጣጫ) ሆነው በተመሳሳይ ቦታ ላይ የሚገኙ (አንዱ ውጫዊ አንዱ ውስጣዊ) ናቸው። የ ሀ (U) (የላይኛው ግራ) ተጓዳኝ ሠ (S) (የታችኛው ግራ) ነው።",
+                    en: "Corresponding angles are in the same relative position at each intersection. The corresponding angle to ሀ (U) is ሠ (S)."
+                }
+            },
+            {
+                id: 13,
+                topic: "ተጓዳኝ አንግሎች (Corresponding Angles)",
+                question: "በመጨረሻው ምስል ላይ 'መ (M)' እና 'ሸ (SH)' ምን ዓይነት የአንግል ግንኙነት አላቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ፍርቅ ውስጣዊ አንግሎች (Alternate Interior)" },
+                    { key: "B", text: "የጀርባ ጀርባ አንግሎች (Vertically Opposite)" },
+                    { key: "C", text: "ተጓዳኝ አንግሎች (Corresponding Angles)" },
+                    { key: "D", text: "ጉርብት አንግሎች (Adjacent Angles)" }
+                ],
+                correctAnswer: "C",
+                explanation: {
+                    am: "ሁለቱም በቆራጩ ቀኝ በኩል የሚገኙ ሲሆን፣ 'መ' በላይኛው ትይዩ መስመር ታችኛው ቀኝ፣ 'ሸ' ደግሞ በታችኛው ትይዩ መስመር ታችኛው ቀኝ በተመሳሳይ አቀማመጥ ላይ ስለሚገኙ ተጓዳኝ አንግሎች (Corresponding) ይባላሉ።",
+                    en: "Both angles are on the right side of the transversal and occupy the same relative position (bottom-right at each line), making them corresponding angles."
+                }
+            },
+            {
+                id: 14,
+                topic: "ጉርብት አንግሎች (Adjacent Angles)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ሀ (U)' እና አንግል 'ለ (L)' በአንድ መስመር ላይ ጎን ለጎን የሚገኙና የጋራ ክንድ ያላቸው አንግሎች ናቸው። እነዚህ አንግሎች ምን ይባላሉ?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ተጓዳኝ አንግሎች (Corresponding Angles)" },
+                    { key: "B", text: "የጀርባ ጀርባ አንግሎች (Vertically Opposite)" },
+                    { key: "C", text: "ጉርብት አንግሎች (Adjacent Angles)" },
+                    { key: "D", text: "ፍርቅ ውስጣዊ አንግሎች (Alternate Interior)" }
+                ],
+                correctAnswer: "C",
+                explanation: {
+                    am: "የጋራ ወሰን (ክንድ) እና የጋራ መገናኛ ነጥብ (vertex) ያላቸው ጎን ለጎን የሚገኙ አንግሎች ጉርብት አንግሎች (Adjacent Angles) ይባላሉ።",
+                    en: "Angles that share a common vertex and a common side, but do not overlap, are called adjacent angles. Here, ሀ (U) and ለ (L) are adjacent."
+                }
+            },
+            {
+                id: 15,
+                topic: "ጉርብት አንግሎች (Adjacent Angles)",
+                question: "በመጨረሻው ምስል ላይ ከታች ካሉት ጥንዶች ውስጥ ጉርብት (Adjacent) ያልሆኑት ጥንዶች የትኞቹ ናቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሠ (S) እና ረ (R)" },
+                    { key: "B", text: "ረ (R) እና ሸ (SH)" },
+                    { key: "C", text: "ሠ (S) እና ሰ (SE)" },
+                    { key: "D", text: "ሠ (S) እና ሸ (SH)" }
+                ],
+                correctAnswer: "D",
+                explanation: {
+                    am: "ሠ (S) እና ሸ (SH) የጀርባ ጀርባ አንግሎች እንጂ ጉርብት አንግሎች አይደሉም። የጋራ ክንድ የላቸውም፤ የሚገናኙት በነጥብ (Vertex) ብቻ በተቃራኒ አቅጣጫ ነው። ሌሎቹ በሙሉ ግን ጎን ለጎን የሚገኙ ጉርብት ናቸው።",
+                    en: "ሠ (S) and ሸ (SH) are vertically opposite angles, not adjacent angles. They do not share a common side. All other options represent adjacent pairs."
+                }
+            },
+            {
+                id: 16,
+                topic: "ዝርግ አሟይ አንግሎች (Supplementary Angles)",
+                question: "በመጨረሻው ምስል ላይ የጉርብት አንግሎች 'ሐ (H)' እና 'መ (M)' ድምር ምን ያህል ነው? (እነዚህ አንግሎች በአንድ ቀጥተኛ መስመር ላይ ይገኛሉ)",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "90°" },
+                    { key: "B", text: "180°" },
+                    { key: "C", text: "270°" },
+                    { key: "D", text: "360°" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "በአንድ ቀጥተኛ መስመር ላይ የሚገኙ ጉርብት አንግሎች (Linear Pair) ሁልጊዜ ዝርግ አሟይ (Supplementary) ናቸው። ይህም ማለት ድምራቸው ሁልጊዜ 180° ነው።",
+                    en: "Adjacent angles that form a linear pair on a straight line are supplementary, meaning their sum is always equal to $180^{\\circ}$."
+                }
+            },
+            {
+                id: 17,
+                topic: "ዝርግ አሟይ አንግሎች (Supplementary Angles)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ሰ (SE)' = 55° ቢሆን፣ የእሱ ዝርግ አሟይ እና ጉርብት የሆነው አንግል 'ሸ (SH)' ልኬት ስንት ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "55°" },
+                    { key: "B", text: "125°" },
+                    { key: "C", text: "145°" },
+                    { key: "D", text: "180°" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ሰ (SE) እና ሸ (SH) በአንድ መስመር ላይ ያሉ ጉርብት አንግሎች ስለሆኑ ድምራቸው 180° ነው። ስለዚህ፡\n$180^{\\circ} - 55^{\\circ} = 125^{\\circ}$ ይሆናል።",
+                    en: "Angles ሰ (SE) and ሸ (SH) form a linear pair. Thus, their sum is $180^{\\circ}$. Solving for ሸ (SH): $180^{\\circ} - 55^{\\circ} = 125^{\\circ}$."
+                }
+            },
+            {
+                id: 18,
+                topic: "የአንግሎች እኩልነት (Angle Equivalence)",
+                question: "በትይዩ መስመሮች እና በቆራጭ ህግ መሰረት፣ በመጨረሻው ምስል ላይ ከአንግል 'ሀ (U)' ጋር እኩል ልኬት ያላቸው (Congruent) የሆኑት ሶስቱ አንግሎች የትኞቹ ናቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ለ (L)፣ ሐ (H)፣ መ (M)" },
+                    { key: "B", text: "መ (M)፣ ሠ (S)፣ ሸ (SH)" },
+                    { key: "C", text: "መ (M)፣ ረ (R)፣ ሰ (SE)" },
+                    { key: "D", text: "ሐ (H)፣ ሠ (S)፣ ረ (R)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ሀ (U) = መ (M) [የጀርባ ጀርባ]\nሀ (U) = ሠ (S) [ተጓዳኝ]\nሀ (U) = ሸ (SH) [ፍርቅ ውጫዊ]\nስለዚህ መ (M)፣ ሠ (S) እና ሸ (SH) ሁላቸውም ከ ሀ (U) ጋር እኩል ናቸው።",
+                    en: "Angle ሀ (U) is equal to መ (M) (vertically opposite), ሠ (S) (corresponding), and ሸ (SH) (alternate exterior). Therefore, መ, ሠ, and ሸ are all equal to ሀ."
+                }
+            },
+            {
+                id: 19,
+                topic: "የውስጥ ጉርብት አንግሎች (Consecutive Interior Angles)",
+                question: "በመጨረሻው ምስል ላይ በቆራጩ መስመር በአንድ በኩል የሚገኙት የውስጥ አንግሎች 'ሐ (H)' እና 'ሠ (S)' ድምር ስንት ዲግሪ ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "90°" },
+                    { key: "B", text: "180°" },
+                    { key: "C", text: "270°" },
+                    { key: "D", text: "360°" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "በትይዩ መስመሮች መካከል በአንድ በኩል የሚገኙ የውስጥ አንግሎች (Consecutive Interior Angles) ሁልጊዜ ዝርግ አሟይ (Supplementary) ናቸው። ስለዚህ ድምራቸው 180° ይሆናል።",
+                    en: "Consecutive interior angles on the same side of the transversal are supplementary (add up to $180^{\\circ}$)."
+                }
+            },
+            {
+                id: 20,
+                topic: "የአንግል ስሌት (Angle Calculation)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ሐ (H)' = 75° ቢሆን፣ የአንግል 'ሸ (SH)' ልኬት ስንት ዲግሪ ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "75°" },
+                    { key: "B", text: "105°" },
+                    { key: "C", text: "180°" },
+                    { key: "D", text: "15°" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ሐ (H) እና ሠ (S) የውስጥ ጉርብት አንግሎች ስለሆኑ ድምራቸው 180° ነው። ስለዚህ ሠ (S) = 180° - 75° = 105° ይሆናል። ሠ (S) እና ሸ (SH) ደግሞ የጀርባ ጀርባ ስለሆኑ እኩል ናቸው፤ ስለዚህ ሸ (SH) = 105° ይሆናል።",
+                    en: "ሐ (H) and ሠ (S) are consecutive interior angles, so ሠ (S) = $180^{\\circ} - 75^{\\circ} = 105^{\\circ}$. Since ሠ (S) and ሸ (SH) are vertically opposite, ሸ (SH) is also $105^{\\circ}$."
+                }
+            },
+            {
+                id: 21,
+                topic: "የውጭ ጉርብት አንግሎች (Consecutive Exterior Angles)",
+                question: "በመጨረሻው ምስል ላይ በቆራጭ መስመሩ ቀኝ በኩል የሚገኙት የውጭ አንግሎች 'ለ (L)' እና 'ሸ (SH)' ምን ዓይነት የአንግል ግንኙነት አላቸው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ፍርቅ ውጫዊ አንግሎች (Alternate Exterior Angles)" },
+                    { key: "B", text: "ውጫዊ ጉርብት አንግሎች (Consecutive Exterior Angles)" },
+                    { key: "C", text: "ተጓዳኝ አንግሎች (Corresponding Angles)" },
+                    { key: "D", text: "የጀርባ ጀርባ አንግሎች (Vertically Opposite)" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "በትይዩ መስመሮቹ ውጪ ሆነው በቆራጩ በአንድ በኩል የሚገኙት ጥንዶች 'ለ (L)' እና 'ሸ (SH)' ውጫዊ ጉርብት አንግሎች (Consecutive Exterior Angles) ይባላሉ። ድምራቸውም 180° ነው።",
+                    en: "Angles 'ለ' (L) and 'ሸ' (SH) are exterior angles on the same side of the transversal, meaning they are consecutive exterior angles (co-exterior). They are supplementary ($180^{\\circ}$)."
+                }
+            },
+            {
+                id: 22,
+                topic: "የተጓዳኝ አንግል አልጄብራ ስሌት (Corresponding Angles Algebra)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ለ (L)' = (4k)° እና 'ረ (R)' = 120° ተጓዳኝ አንግሎች ቢሆኑ፣ የ k ዋጋ ስንት ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "k = 15" },
+                    { key: "B", text: "k = 20" },
+                    { key: "C", text: "k = 30" },
+                    { key: "D", text: "k = 40" }
+                ],
+                correctAnswer: "C",
+                explanation: {
+                    am: "ተጓዳኝ አንግሎች እኩል ልኬት ስላላቸው፡\n$4k = 120 \\Rightarrow k = 120 / 4 \\Rightarrow k = 30$ ይሆናል።",
+                    en: "Since corresponding angles are equal: $4k = 120 \\Rightarrow k = 120 / 4 \\Rightarrow k = 30$."
+                }
+            },
+            {
+                id: 23,
+                topic: "የፍርቅ ውስጣዊ አንግል አልጄብራ ስሌት (Alternate Interior Algebra)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'መ (M)' = (2w + 10)° እና 'ሠ (S)' = 110° ፍርቅ ውስጣዊ አንግሎች ቢሆኑ፣ የ w ዋጋ ስንት ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "w = 40" },
+                    { key: "B", text: "w = 50" },
+                    { key: "C", text: "w = 60" },
+                    { key: "D", text: "w = 110" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "ፍርቅ ውስጣዊ አንግሎች እኩል ስለሆኑ፡\n$2w + 10 = 110 \\Rightarrow 2w = 100 \\Rightarrow w = 50$ ይሆናል።",
+                    en: "Since alternate interior angles are equal: $2w + 10 = 110 \\Rightarrow 2w = 100 \\Rightarrow w = 50$."
+                }
+            },
+            {
+                id: 24,
+                topic: "ተጓዳኝ አንግል ፍለጋ (Corresponding Angle Finder)",
+                question: "በመጨረሻው ምስል ላይ ከአንግል 'ሐ (H)' ጋር ተጓዳኝ (Corresponding) የሆነው አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሠ (S)" },
+                    { key: "B", text: "ረ (R)" },
+                    { key: "C", text: "ሰ (SE)" },
+                    { key: "D", text: "ሸ (SH)" }
+                ],
+                correctAnswer: "C",
+                explanation: {
+                    am: "በቆራጩ ግራ ታችኛው ክፍል ላይ 'ሐ (H)' እና 'ሰ (SE)' በተመሳሳይ አቀማመጥ ላይ ስለሚገኙ ተጓዳኝ አንግሎች ናቸው።",
+                    en: "In the bottom-left of each intersection, 'ሐ' (H) and 'ሰ' (SE) occupy the same relative position, making them corresponding angles."
+                }
+            },
+            {
+                id: 25,
+                topic: "ተጓዳኝ አንግል ፍለጋ (Corresponding Angle Finder)",
+                question: "በመጨረሻው ምስል ላይ ከአንግል 'መ (M)' ጋር ተጓዳኝ (Corresponding) የሆነው አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሠ (S)" },
+                    { key: "B", text: "ረ (R)" },
+                    { key: "C", text: "ሰ (SE)" },
+                    { key: "D", text: "ሸ (SH)" }
+                ],
+                correctAnswer: "D",
+                explanation: {
+                    am: "በቆራጩ ቀኝ ታችኛው ክፍል ላይ የሚገኙት 'መ (M)' እና 'ሸ (SH)' በተመሳሳይ አቀማመጥ ላይ ስለሚገኙ ተጓዳኝ አንግሎች ናቸው።",
+                    en: "In the bottom-right of each intersection, 'መ' (M) and 'ሸ' (SH) occupy the same relative position, making them corresponding angles."
+                }
+            },
+            {
+                id: 26,
+                topic: "የጉርብት አንግል ግንኙነት (Adjacent Angles Pair)",
+                question: "በመጨረሻው ምስል ላይ በታችኛው መገናኛ ነጥብ ላይ ከአንግል 'ሠ (S)' ጋር ጉርብት (Adjacent) የሆነና በአንድ ቀጥተኛ መስመር ላይ የሚገኝ አንግል የትኛው ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "ሰ (SE)" },
+                    { key: "B", text: "ሸ (SH)" },
+                    { key: "C", text: "መ (M)" },
+                    { key: "D", text: "ሐ (H)" }
+                ],
+                correctAnswer: "A",
+                explanation: {
+                    am: "ሠ (S) እና ሰ (SE) በታችኛው መስመር ላይ ጎን ለጎን የሚገኙ የጋራ ክንድ ያላቸው ጉርብት አንግሎች (Adjacent Angles) ናቸው።",
+                    en: "On the lower line, 'ሠ' (S) and 'ሰ' (SE) lie side-by-side, sharing a common vertex and a common ray, making them adjacent angles."
+                }
+            },
+            {
+                id: 27,
+                topic: "የጀርባ ጀርባ አንግል ስሌት (Vertically Opposite Angles)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ሀ (U)' = 70° ቢሆን፣ የአንግል 'መ (M)' ልኬት ስንት ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "70°" },
+                    { key: "B", text: "110°" },
+                    { key: "C", text: "180°" },
+                    { key: "D", text: "90°" }
+                ],
+                correctAnswer: "A",
+                explanation: {
+                    am: "ሀ (U) እና መ (M) የጀርባ ጀርባ አንግሎች ስለሆኑ ልኬታቸው ሁልጊዜ እኩል ነው። ስለዚህ መ (M) = 70° ይሆናል።",
+                    en: "Since 'ሀ' (U) and 'መ' (M) are vertically opposite angles, they are equal in measure. Thus, 'መ' (M) is also $70^{\\circ}$."
+                }
+            },
+            {
+                id: 28,
+                topic: "አጠቃላይ የአንግል ግንኙነት ስሌት (Angle Deduction)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ለ (L)' = 130° ቢሆን፣ የአንግል 'ሠ (S)' ልኬት ስንት ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "50°" },
+                    { key: "B", text: "130°" },
+                    { key: "C", text: "180°" },
+                    { key: "D", text: "90°" }
+                ],
+                correctAnswer: "A",
+                explanation: {
+                    am: "ለ (L) = 130° ከሆነ፣ ሐ (H) = 180° - 130° = 50° (ዝርግ አሟይ) ይሆናል። ሐ (H) እና ሠ (S) ደግሞ የውስጥ ጉርብት ስለሆኑ ሠ (S) = 180° - 50° = 130° ሳይሆን ሠ (S) ሹል አንግል ስለሆነ 50° ይሆናል። (በቀላሉ፡ ሠ (S) = 180° - ለ (L) = 50°)",
+                    en: "If 'ለ' (L) is $130^{\\circ}$ (an obtuse angle), 'ሠ' (S) (which is an acute angle) must be supplementary to the corresponding angle of 'ለ'. Therefore, 'ሠ' (S) = $180^{\\circ} - 130^{\\circ} = 50^{\\circ}$."
+                }
+            },
+            {
+                id: 29,
+                topic: "የዝርግ አሟይ አንግል አልጄብራ ስሌት (Linear Pair Algebra)",
+                question: "በመጨረሻው ምስል ላይ አንግል 'ሠ (S)' = 3m° እና 'ረ (R)' = 6m° የዝርግ አሟይ አንግሎች (Linear Pair) ቢሆኑ፣ የ m ዋጋ ስንት ይሆናል?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "m = 10" },
+                    { key: "B", text: "m = 20" },
+                    { key: "C", text: "m = 30" },
+                    { key: "D", text: "m = 40" }
+                ],
+                correctAnswer: "B",
+                explanation: {
+                    am: "በአንድ ቀጥተኛ መስመር ላይ የሚገኙ ጉርብት አንግሎች ድምር 180° ስለሚሆን፡\n$3m + 6m = 180 \\Rightarrow 9m = 180 \\Rightarrow m = 20$ ይሆናል።",
+                    en: "Angles on a straight line are supplementary: $3m + 6m = 180 \\Rightarrow 9m = 180 \\Rightarrow m = 20$."
+                }
+            },
+            {
+                id: 30,
+                topic: "በአንድ ማዕከል ዙሪያ ያሉ አንግሎች (Angles Around a Point)",
+                question: "በመጨረሻው ምስል ላይ በታችኛው መገናኛ ነጥብ ላይ ያሉ አራቱ አንግሎች ማለትም ሠ (S)፣ ረ (R)፣ ሰ (SE) እና ሸ (SH) አጠቃላይ ድምራቸው ስንት ዲግሪ ነው?",
+                visualType: "labeledParallel",
+                options: [
+                    { key: "A", text: "90°" },
+                    { key: "B", text: "180°" },
+                    { key: "C", text: "270°" },
+                    { key: "D", text: "360°" }
+                ],
+                correctAnswer: "D",
+                explanation: {
+                    am: "በማንኛውም ነጥብ ዙሪያ ያሉ ሙሉ አንግሎች ድምር (Full Rotation) ሁልጊዜ 360° ነው።",
+                    en: "The sum of all angles around a single vertex (point) is always equal to $360^{\\circ}$."
+                }
+            }
+        ];
+
+        // State variables
+        let studentData = { name: "", id: "" };
+        let currentQuestionIndex = 0;
+        let selectedAnswers = {}; // key: question index, value: selected option
+        let isAnswered = {}; // key: question index, value: boolean
+        let score = 0;
+
+        // Initialize total questions count in UI dynamically
+        document.getElementById("total-questions-num").innerText = quizQuestions.length;
+
+        // SVG templates for dynamic injection based on visualType
+        function getSVGForQuestion(type) {
+            switch(type) {
+                case "parallelLines":
+                    return `
+                    <svg viewBox="0 0 500 220" class="w-full max-w-lg h-auto">
+                        <!-- Background -->
+                        <rect width="500" height="220" fill="#f8fafc" rx="8"/>
+                        <!-- Lines -->
+                        <line x1="50" y1="60" x2="450" y2="60" stroke="#0f172a" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                        <line x1="50" y1="150" x2="450" y2="150" stroke="#0f172a" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                        <!-- Transversal -->
+                        <line x1="180" y1="200" x2="340" y2="20" stroke="#b91c1c" stroke-width="3.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                        
+                        <!-- Line labels -->
+                        <rect x="70" y="45" width="30" height="30" fill="white" stroke="#334155" rx="4"/>
+                        <text x="85" y="65" font-family="sans-serif" font-weight="bold" fill="#0f172a" text-anchor="middle">L₁</text>
+                        
+                        <rect x="70" y="135" width="30" height="30" fill="white" stroke="#334155" rx="4"/>
+                        <text x="85" y="155" font-family="sans-serif" font-weight="bold" fill="#0f172a" text-anchor="middle">L₂</text>
+
+                        <rect x="330" y="30" width="25" height="25" fill="white" stroke="#334155" rx="4"/>
+                        <text x="342" y="47" font-family="sans-serif" font-weight="bold" fill="#b91c1c" text-anchor="middle">T</text>
+
+                        <!-- Angles and Arcs -->
+                        <path d="M 292 60 A 40 40 0 0 1 260 85" fill="none" stroke="#2563eb" stroke-width="25" opacity="0.4"/>
+                        <text x="300" y="80" font-family="sans-serif" font-weight="bold" fill="#1e40af" font-size="14">140° (∠A)</text>
+
+                        <path d="M 276 150 A 40 40 0 0 1 244 175" fill="none" stroke="#1e3a8a" stroke-width="25" opacity="0.5"/>
+                        <text x="285" y="172" font-family="sans-serif" font-weight="bold" fill="#0f172a" font-size="14">2x - 40° (∠E)</text>
+
+                        <text x="120" y="210" font-family="sans-serif" font-size="11" fill="#475569" font-weight="bold">L₁ || L₂ (ተጓዳኝ አንግሎች / Corresponding Angles)</text>
+                        
+                        <!-- Arrowhead markers -->
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a" />
+                            </marker>
+                        </defs>
+                    </svg>`;
+                case "oppositeLines":
+                    return `
+                    <svg viewBox="0 0 500 220" class="w-full max-w-lg h-auto">
+                        <rect width="500" height="220" fill="#f8fafc" rx="8"/>
+                        <!-- Line 1 -->
+                        <line x1="50" y1="30" x2="450" y2="190" stroke="#0284c7" stroke-width="3" />
+                        <text x="65" y="55" font-family="sans-serif" font-weight="bold" fill="#0369a1" font-size="12">Line 1</text>
+                        <!-- Line 2 -->
+                        <line x1="50" y1="190" x2="450" y2="30" stroke="#0284c7" stroke-width="3" />
+                        <text x="415" y="55" font-family="sans-serif" font-weight="bold" fill="#0369a1" font-size="12">Line 2</text>
+
+                        <!-- Intersection dot -->
+                        <circle cx="250" cy="110" r="4" fill="#0284c7"/>
+
+                        <!-- Left angle -->
+                        <path d="M 215 96 A 40 40 0 0 0 215 124" fill="none" stroke="#b91c1c" stroke-width="4"/>
+                        <text x="130" y="115" font-family="sans-serif" font-weight="bold" fill="#b91c1c" font-size="14">3Φ - 30°</text>
+
+                        <!-- Right angle -->
+                        <path d="M 285 96 A 40 40 0 0 1 285 124" fill="none" stroke="#15803d" stroke-width="4"/>
+                        <text x="295" y="115" font-family="sans-serif" font-weight="bold" fill="#15803d" font-size="14">60°</text>
+
+                        <text x="150" y="205" font-family="sans-serif" font-size="12" fill="#475569" font-weight="bold">ምስል ለ: የጀርባ ጀርባ አንግሎች</text>
+                    </svg>`;
+                case "rightTriangle":
+                    return `
+                    <svg viewBox="0 0 500 220" class="w-full max-w-lg h-auto">
+                        <rect width="500" height="220" fill="#f8fafc" rx="8"/>
+                        <path d="M 150 170 L 150 40 L 380 170 Z" fill="#eff6ff" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="150" y="155" width="15" height="15" fill="none" stroke="#1e40af" stroke-width="2"/>
+
+                        <!-- Labels -->
+                        <text x="130" y="175" font-family="sans-serif" font-weight="bold" fill="#0f172a" font-size="14">P</text>
+                        <text x="145" y="30" font-family="sans-serif" font-weight="bold" fill="#0f172a" font-size="14">C</text>
+                        <text x="395" y="175" font-family="sans-serif" font-weight="bold" fill="#0f172a" font-size="14">A</text>
+
+                        <!-- Angles -->
+                        <path d="M 150 70 A 30 30 0 0 0 176 55" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <text x="160" y="90" font-family="sans-serif" font-weight="bold" fill="#1e3a8a" font-size="13">4σ°</text>
+
+                        <path d="M 350 170 A 30 30 0 0 0 355 156" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <text x="315" y="160" font-family="sans-serif" font-weight="bold" fill="#1e3a8a" font-size="13">5σ°</text>
+                    </svg>`;
+                case "labeledParallel":
+                    return `
+                    <svg viewBox="0 0 500 220" class="w-full max-w-lg h-auto">
+                        <rect width="500" height="220" fill="#f8fafc" rx="8"/>
+                        <line x1="50" y1="60" x2="450" y2="60" stroke="#16a34a" stroke-width="3" marker-start="url(#green-arrow)" marker-end="url(#green-arrow)"/>
+                        <line x1="50" y1="150" x2="450" y2="150" stroke="#16a34a" stroke-width="3" marker-start="url(#green-arrow)" marker-end="url(#green-arrow)"/>
+                        <line x1="120" y1="200" x2="380" y2="20" stroke="#dc2626" stroke-width="3" marker-start="url(#red-arrow)" marker-end="url(#red-arrow)"/>
+
+                        <!-- Upper Group Labels -->
+                        <text x="235" y="50" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ሀ (U)</text>
+                        <text x="285" y="50" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ለ (L)</text>
+                        <text x="195" y="80" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ሐ (H)</text>
+                        <text x="250" y="80" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">መ (M)</text>
+
+                        <!-- Lower Group Labels -->
+                        <text x="175" y="140" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ሠ (S)</text>
+                        <text x="230" y="140" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ረ (R)</text>
+                        <text x="135" y="172" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ሰ (SE)</text>
+                        <text x="190" y="172" font-family="sans-serif" font-weight="bold" fill="#1e293b" font-size="14">ሸ (SH)</text>
+
+                        <defs>
+                            <marker id="green-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a" />
+                            </marker>
+                            <marker id="red-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" />
+                            </marker>
+                        </defs>
+                    </svg>`;
+                case "labeledParallelHighlight":
+                    return `
+                    <svg viewBox="0 0 500 220" class="w-full max-w-lg h-auto">
+                        <rect width="500" height="220" fill="#f8fafc" rx="8"/>
+                        <line x1="50" y1="60" x2="450" y2="60" stroke="#16a34a" stroke-width="3" marker-start="url(#green-arrow2)" marker-end="url(#green-arrow2)"/>
+                        <line x1="50" y1="150" x2="450" y2="150" stroke="#16a34a" stroke-width="3" marker-start="url(#green-arrow2)" marker-end="url(#green-arrow2)"/>
+                        <line x1="120" y1="200" x2="380" y2="20" stroke="#dc2626" stroke-width="3" marker-start="url(#red-arrow2)" marker-end="url(#red-arrow2)"/>
+
+                        <path d="M 265 60 A 25 25 0 0 1 247 43" fill="none" stroke="#2563eb" stroke-width="4"/>
+                        <path d="M 247 77 A 25 25 0 0 1 265 60" fill="none" stroke="#4f46e5" stroke-width="4"/>
+
+                        <!-- Upper Group Labels -->
+                        <text x="240" y="50" font-family="sans-serif" fill="#94a3b8" font-size="12">ሀ (U)</text>
+                        <text x="290" y="50" font-family="sans-serif" font-weight="bold" fill="#2563eb" font-size="15">ለ (L) 🔵</text>
+                        <text x="200" y="80" font-family="sans-serif" fill="#94a3b8" font-size="12">ሐ (H)</text>
+                        <text x="255" y="82" font-family="sans-serif" font-weight="bold" fill="#4f46e5" font-size="15">መ (M) 🟣</text>
+
+                        <!-- Lower Group Labels in gray -->
+                        <text x="180" y="140" font-family="sans-serif" fill="#94a3b8" font-size="12">ሠ (S)</text>
+                        <text x="235" y="140" font-family="sans-serif" fill="#94a3b8" font-size="12">ረ (R)</text>
+                        <text x="140" y="172" font-family="sans-serif" fill="#94a3b8" font-size="12">ሰ (SE)</text>
+                        <text x="195" y="172" font-family="sans-serif" fill="#94a3b8" font-size="12">ሸ (SH)</text>
+
+                        <defs>
+                            <marker id="green-arrow2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a" />
+                            </marker>
+                            <marker id="red-arrow2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" />
+                            </marker>
+                        </defs>
+                    </svg>`;
+                default:
+                    return '';
+            }
+        }
+
+        // Start Quiz Function
+        function startQuiz(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("student-name").value.trim();
+            const idInput = document.getElementById("student-id").value.trim();
+
+            if (nameInput && idInput) {
+                studentData.name = nameInput;
+                studentData.id = idInput;
+
+                // Update displays
+                document.getElementById("display-student-info").innerText = `${studentData.name} (ID: ${studentData.id})`;
+                
+                // Switch sections
+                document.getElementById("registration-section").classList.add("hidden");
+                document.getElementById("quiz-section").classList.remove("hidden");
+                
+                loadQuestion(0);
+            }
+        }
+
+        // Load specific question to UI
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const q = quizQuestions[index];
+
+            // Update Progress Header and Bar
+            document.getElementById("current-question-num").innerText = index + 1;
+            const progressPercent = ((index + 1) / quizQuestions.length) * 100;
+            document.getElementById("quiz-progress").style.width = `${progressPercent}%`;
+
+            // Setup question text
+            document.getElementById("question-topic").innerText = q.topic;
+            document.getElementById("question-text").innerText = q.question;
+
+            // Load SVG Graphics
+            const visualContainer = document.getElementById("question-visual-container");
+            visualContainer.innerHTML = getSVGForQuestion(q.visualType);
+
+            // Generate options HTML
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach(opt => {
+                const isSelected = selectedAnswers[index] === opt.key;
+                const answered = isAnswered[index];
+                
+                let buttonStyle = "border-slate-200 hover:border-blue-400 hover:bg-slate-50";
+                
+                if (answered) {
+                    if (opt.key === q.correctAnswer) {
+                        buttonStyle = "border-green-500 bg-green-50 text-green-800 font-bold ring-2 ring-green-400";
+                    } else if (isSelected && opt.key !== q.correctAnswer) {
+                        buttonStyle = "border-red-500 bg-red-50 text-red-800 font-bold ring-2 ring-red-400";
+                    } else {
+                        buttonStyle = "border-slate-100 bg-slate-50 opacity-60 cursor-not-allowed";
+                    }
+                } else if (isSelected) {
+                    buttonStyle = "border-blue-500 bg-blue-50 ring-2 ring-blue-500";
+                }
+
+                const optButton = document.createElement("button");
+                optButton.className = `w-full text-left p-4 rounded-xl border-2 transition-all duration-150 flex items-center justify-between group ${buttonStyle}`;
+                optButton.disabled = answered;
+                optButton.onclick = () => selectOption(opt.key);
+                
+                optButton.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-700 group-hover:bg-blue-100 group-hover:text-blue-700 transition-all duration-150">${opt.key}</span>
+                        <span class="font-medium text-sm md:text-base">${opt.text}</span>
+                    </div>
+                    ${answered && opt.key === q.correctAnswer ? `
+                        <span class="text-green-600 bg-green-200 rounded-full p-1">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>` : ''}
+                    ${answered && isSelected && opt.key !== q.correctAnswer ? `
+                        <span class="text-red-600 bg-red-200 rounded-full p-1">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </span>` : ''}
+                `;
+                optionsContainer.appendChild(optButton);
+            });
+
+            // Handle Back Button Visibility
+            if (index === 0) {
+                document.getElementById("btn-back").classList.add("invisible");
+            } else {
+                document.getElementById("btn-back").classList.remove("invisible");
+            }
+
+            // Handle Feedback/Explanation Visibility
+            const expBox = document.getElementById("explanation-box");
+            if (isAnswered[index]) {
+                const isCorrect = selectedAnswers[index] === q.correctAnswer;
+                expBox.className = `rounded-xl border p-4 md:p-5 transition-all duration-300 ${isCorrect ? 'bg-green-50/50 border-green-200' : 'bg-red-50/50 border-red-200'}`;
+                
+                document.getElementById("feedback-icon").innerText = isCorrect ? "🎉" : "💡";
+                document.getElementById("feedback-title").innerText = isCorrect ? "ትክክለኛ መልስ አግኝተሃል! (Correct Answer!)" : "እባክህ እንደገና አስብበት! (Incorrect)";
+                document.getElementById("feedback-title").className = `font-bold text-base ${isCorrect ? 'text-green-800' : 'text-red-800'}`;
+                
+                document.getElementById("explanation-am").innerHTML = q.explanation.am;
+                document.getElementById("explanation-en").innerHTML = q.explanation.en;
+                expBox.classList.remove("hidden");
+                
+                if (index === quizQuestions.length - 1) {
+                    document.getElementById("btn-next").innerText = "ጨርስ (Finish) 🏁";
+                } else {
+                    document.getElementById("btn-next").innerText = "ቀጣይ (Next) →";
+                }
+                document.getElementById("btn-skip").classList.add("hidden");
+            } else {
+                expBox.classList.add("hidden");
+                document.getElementById("btn-next").innerText = "ቀጣይ (Next) →";
+                document.getElementById("btn-skip").classList.remove("hidden");
+            }
+        }
+
+        // Logic for handling option selection
+        function selectOption(key) {
+            if (isAnswered[currentQuestionIndex]) return;
+
+            selectedAnswers[currentQuestionIndex] = key;
+            isAnswered[currentQuestionIndex] = true;
+
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // Navigation forward
+        function navigateNext() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            } else {
+                showScoreboard();
+            }
+        }
+
+        // Navigation backward
+        function navigatePrevious() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        // Calculate and display quiz stats
+        function showScoreboard() {
+            score = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let skippedCount = 0;
+
+            quizQuestions.forEach((q, idx) => {
+                if (isAnswered[idx]) {
+                    if (selectedAnswers[idx] === q.correctAnswer) {
+                        correctCount++;
+                        score++;
+                    } else {
+                        incorrectCount++;
+                    }
+                } else {
+                    skippedCount++;
+                }
+            });
+
+            const percent = Math.round((correctCount / quizQuestions.length) * 100);
+
+            // Populate text elements
+            document.getElementById("final-student-name").innerText = studentData.name;
+            document.getElementById("final-student-id").innerText = `ID: ${studentData.id}`;
+            document.getElementById("final-score").innerText = `${correctCount} / ${quizQuestions.length}`;
+            document.getElementById("final-percentage").innerText = `(${percent}%)`;
+            
+            document.getElementById("summary-correct").innerText = correctCount;
+            document.getElementById("summary-incorrect").innerText = incorrectCount;
+            document.getElementById("summary-skipped").innerText = skippedCount;
+
+            // Switch Screen views
+            document.getElementById("quiz-section").classList.add("hidden");
+            document.getElementById("scoreboard-section").classList.remove("hidden");
+        }
+
+        // Email result integration trigger function
+        function sendEmailResults() {
+            const teacherEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`የጂኦሜትሪ ፈተና ውጤት: ${studentData.name} (ID: ${studentData.id})`);
+            
+            let reportBody = `ሰላም መምህር፣\n\nእኔ ተማሪ ${studentData.name} (መለያ ቁጥር: ${studentData.id}) የጂኦሜትሪ ፈተናዬን ሰርቼ አጠናቅቄአለሁ።\n\n`;
+            reportBody += `የማጠቃለያ ውጤት፡ ${document.getElementById("summary-correct").innerText} ከ 30 (${document.getElementById("final-percentage").innerText})\n`;
+            reportBody += `--------------------------------------------------\n`;
+            
+            quizQuestions.forEach((q, idx) => {
+                const studentAns = selectedAnswers[idx] || "ያልተመለሰ (Skipped)";
+                const status = studentAns === q.correctAnswer ? "ትክክል (Correct) ✓" : "ስህተት (Incorrect) ✗";
+                reportBody += `ጥያቄ ${q.id}: የመረጥኩት መልስ = ${studentAns} | ሁኔታ = ${status}\n`;
+            });
+            
+            reportBody += `\nማስታወሻ፡ ይህ ውጤት በራስ-ሰር የተፈጠረ ነው፡፡\nመልካም ቀን!`;
+            
+            const mailtoUrl = `mailto:${teacherEmail}?subject=${subject}&body=${encodeURIComponent(reportBody)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        // Restart/Retake option
+        function restartQuiz() {
+            selectedAnswers = {};
+            isAnswered = {};
+            score = 0;
+            currentQuestionIndex = 0;
+            
+            document.getElementById("scoreboard-section").classList.add("hidden");
+            document.getElementById("registration-section").classList.remove("hidden");
+            
+            // Clear inputs
+            document.getElementById("student-name").value = "";
+            document.getElementById("student-id").value = "";
+        }
+    </script>
+</body>
+</html>
